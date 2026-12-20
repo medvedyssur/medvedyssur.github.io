@@ -180,13 +180,21 @@
     }
     icon('play');jobs.set(host,job);watch.observe(host);
   }
-  document.querySelectorAll('[data-group="automation"] a img').forEach(img=>reel(img,img.src.includes('scout-cover')?'scout':img.src.includes('build-cover')?'build':'calls'));
-  document.querySelectorAll('.feature .canvas').forEach(button=>reel(button,button.closest('.velora')?'velora':'fornivo'));
+  document.querySelectorAll('[data-group="automation"] a img').forEach(img=>{
+    const type=img.src.includes('scout-cover')?'scout':img.src.includes('build-cover')?'build':img.src.includes('calls-cover')?'calls':null;
+    if(type)reel(img,type);
+  });
+  document.querySelectorAll('.feature .canvas').forEach(button=>{
+    const type=button.closest('.velora')?'velora':button.closest('.fornivo')?'fornivo':null;
+    if(type)reel(button,type);
+  });
   const detail=document.querySelector('[data-case]');
   if(detail){
     const id=detail.dataset.case;
-    const shot=detail.querySelector('.technical-figure .shot,.case-visual .browser');
-    if(shot)reel(shot,id);
+    if(['scout','build','calls','velora','fornivo'].includes(id)){
+      const shot=detail.querySelector('.technical-figure .shot,.case-visual .browser');
+      if(shot)reel(shot,id);
+    }
   }
   function refresh(){jobs.forEach(job=>job.sync());}
   document.addEventListener('visibilitychange',refresh);

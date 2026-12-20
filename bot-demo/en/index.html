@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081210">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AI Lead Bot Demo — MedvedyS</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="canonical" href="https://medvedyssur.github.io/bot-demo/en/">
+  <link rel="alternate" hreflang="ru" href="https://medvedyssur.github.io/bot-demo/">
+  <link rel="alternate" hreflang="en" href="https://medvedyssur.github.io/bot-demo/en/">
+  <link rel="stylesheet" href="../bot.css">
+  <script defer src="../bot.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/en/cases/lead-bot.html"><span class="brand-dot" aria-hidden="true"></span><span>MedvedyS · Bot Demo</span></a>
+    <nav class="top-links">
+      <a href="/en/cases/lead-bot.html">← Back to case</a>
+      <a href="https://github.com/medvedyssur/tg-lead-bot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="lang-pill" href="/bot-demo/" lang="ru">RU</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>AI Lead Qualification Bot (Telegram)</h1>
+        <p>Interactive simulation: ask about pricing, timeline, or tech stack, or complete the 5-step brief — the manager card and CRM row update live on the right.</p>
+      </div>
+      <button type="button" id="reset-btn" class="reset-btn">Reset chat</button>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-label="Telegram bot simulator">
+        <div class="chat-head">
+          <div class="avatar" aria-hidden="true">MS</div>
+          <div>
+            <div class="chat-title">MedvedyS Assistant</div>
+            <div class="chat-sub">bot · online (demo mode)</div>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="quick" class="quick"></div>
+        <form id="composer" class="composer">
+          <input id="user-input" type="text" autocomplete="off" aria-label="Message bot">
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Manager and CRM preview">
+        <div class="crm-head">
+          <div style="display:flex;align-items:center;gap:10px">
+            <strong>Manager &amp; CRM</strong>
+            <span id="crm-status" class="status-badge">Waiting</span>
+          </div>
+          <div class="crm-tabs" role="group">
+            <button type="button" id="tab-card" aria-pressed="true">Card + Sheet</button>
+            <button type="button" id="tab-json" aria-pressed="false">JSON webhook</button>
+          </div>
+        </div>
+        <div class="crm-body">
+          <div id="view-card">
+            <div class="tg-preview" style="margin-bottom:16px">
+              <h3>Telegram notification to manager</h3>
+              <dl class="kv">
+                <dt>ID</dt><dd id="kv-id" class="empty">not set yet</dd>
+                <dt>Service</dt><dd id="kv-service" class="empty">not set yet</dd>
+                <dt>Budget</dt><dd id="kv-budget" class="empty">not set yet</dd>
+                <dt>Timeline</dt><dd id="kv-timeline" class="empty">not set yet</dd>
+                <dt>Details</dt><dd id="kv-details" class="empty">not set yet</dd>
+                <dt>Contact</dt><dd id="kv-contact" class="empty">not set yet</dd>
+              </dl>
+            </div>
+
+            <div class="sheet-wrap">
+              <table class="sheet">
+                <thead>
+                  <tr><th>ID</th><th>Service</th><th>Budget</th><th>Timeline</th><th>Contact</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>103</td><td>Python scraper / Excel</td><td>$300–$800</td><td>2–3 days</td><td>@demo_shop</td><td>done</td></tr>
+                  <tr id="sheet-live-row" hidden><td id="td-id">—</td><td id="td-service">—</td><td id="td-budget">—</td><td id="td-timeline">—</td><td id="td-contact">—</td><td id="td-status">new</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <pre id="json-box" class="json-box" hidden></pre>
+
+          <p class="note">Runs 100% locally in your browser without sending any data. Source code (Python + aiogram 3 + SQLite): <a href="https://github.com/medvedyssur/tg-lead-bot" target="_blank" rel="noopener noreferrer">github.com/medvedyssur/tg-lead-bot ↗</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="foot">
+    <span>© 2026 MedvedyS</span>
+    <a href="/en/cases/lead-bot.html">Back to case study ↗</a>
+  </footer>
+</body>
+</html>

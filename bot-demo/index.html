@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081210">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Демо ИИ-бота для заявок — MedvedyS</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="canonical" href="https://medvedyssur.github.io/bot-demo/">
+  <link rel="alternate" hreflang="ru" href="https://medvedyssur.github.io/bot-demo/">
+  <link rel="alternate" hreflang="en" href="https://medvedyssur.github.io/bot-demo/en/">
+  <link rel="stylesheet" href="bot.css">
+  <script defer src="bot.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/ru/cases/lead-bot.html"><span class="brand-dot" aria-hidden="true"></span><span>MedvedyS · Bot Demo</span></a>
+    <nav class="top-links">
+      <a href="/ru/cases/lead-bot.html">← К кейсу</a>
+      <a href="https://github.com/medvedyssur/tg-lead-bot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="lang-pill" href="/bot-demo/en/" lang="en">EN</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>ИИ-бот для заявок в Telegram</h1>
+        <p>Интерактивная симуляция: ответьте на вопросы или спросите про цены, сроки и стек — справа в реальном времени обновляется карточка менеджера и строка CRM.</p>
+      </div>
+      <button type="button" id="reset-btn" class="reset-btn">Сбросить диалог</button>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-label="Симулятор Telegram-бота">
+        <div class="chat-head">
+          <div class="avatar" aria-hidden="true">MS</div>
+          <div>
+            <div class="chat-title">MedvedyS Assistant</div>
+            <div class="chat-sub">бот · онлайн (демо-режим)</div>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="quick" class="quick"></div>
+        <form id="composer" class="composer">
+          <input id="user-input" type="text" autocomplete="off" aria-label="Сообщение боту">
+          <button type="submit">Отправить</button>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Панель менеджера и CRM">
+        <div class="crm-head">
+          <div style="display:flex;align-items:center;gap:10px">
+            <strong>Менеджер и CRM</strong>
+            <span id="crm-status" class="status-badge">Ожидание</span>
+          </div>
+          <div class="crm-tabs" role="group">
+            <button type="button" id="tab-card" aria-pressed="true">Карточка + Таблица</button>
+            <button type="button" id="tab-json" aria-pressed="false">JSON webhook</button>
+          </div>
+        </div>
+        <div class="crm-body">
+          <div id="view-card">
+            <div class="tg-preview" style="margin-bottom:16px">
+              <h3>Уведомление менеджеру в Telegram</h3>
+              <dl class="kv">
+                <dt>Номер</dt><dd id="kv-id" class="empty">не указано</dd>
+                <dt>Услуга</dt><dd id="kv-service" class="empty">не указано</dd>
+                <dt>Бюджет</dt><dd id="kv-budget" class="empty">не указано</dd>
+                <dt>Срок</dt><dd id="kv-timeline" class="empty">не указано</dd>
+                <dt>Задача</dt><dd id="kv-details" class="empty">не указано</dd>
+                <dt>Контакт</dt><dd id="kv-contact" class="empty">не указано</dd>
+              </dl>
+            </div>
+
+            <div class="sheet-wrap">
+              <table class="sheet">
+                <thead>
+                  <tr><th>ID</th><th>Услуга</th><th>Бюджет</th><th>Срок</th><th>Контакт</th><th>Статус</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>103</td><td>Python / парсер / Excel</td><td>15 000–35 000 ₽</td><td>до 3 дней</td><td>@demo_shop</td><td>done</td></tr>
+                  <tr id="sheet-live-row" hidden><td id="td-id">—</td><td id="td-service">—</td><td id="td-budget">—</td><td id="td-timeline">—</td><td id="td-contact">—</td><td id="td-status">new</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <pre id="json-box" class="json-box" hidden></pre>
+
+          <p class="note">Демонстрация работает полностью в браузере без отправки данных. Исходный код на Python + aiogram 3 + SQLite: <a href="https://github.com/medvedyssur/tg-lead-bot" target="_blank" rel="noopener noreferrer">github.com/medvedyssur/tg-lead-bot ↗</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="foot">
+    <span>© 2026 MedvedyS</span>
+    <a href="/ru/cases/lead-bot.html">Вернуться к описанию проекта ↗</a>
+  </footer>
+</body>
+</html>
