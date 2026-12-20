@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg"><title>Page not found — MedvedyS</title><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/north.css"><main class="wrap case not-found"><small>404 · MedvedyS</small><h1>Page not found</h1><a class="primary" href="/en/">Back to the portfolio →</a></main><script>let lang = navigator.language.toLowerCase().split('-')[0] === 'ru' ? 'ru' : 'en';
+try {
+  const saved = localStorage.getItem('medvedys-language');
+  if (saved === 'en' || saved === 'ru') lang = saved;
+} catch {}
+const prefix=location.pathname.split('/')[1];if(prefix==='ru'||prefix==='en')lang=prefix;
+if(lang==='ru'){document.documentElement.lang='ru';document.title='Страница не найдена — MedvedyS';document.querySelector('h1').textContent='Страница не найдена';const a=document.querySelector('a');a.textContent='На главную →';a.href='/ru/';}</script></html>
