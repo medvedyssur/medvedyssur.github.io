@@ -124,7 +124,6 @@
   const badge = document.getElementById("crm-status");
   const jsonBox = document.getElementById("json-box");
   const viewCard = document.getElementById("view-card");
-  const viewJson = document.getElementById("view-json");
   const tabCard = document.getElementById("tab-card");
   const tabJson = document.getElementById("tab-json");
 
@@ -375,14 +374,14 @@
     tabCard.setAttribute("aria-pressed", "true");
     tabJson.setAttribute("aria-pressed", "false");
     viewCard.hidden = false;
-    viewJson.hidden = true;
+    jsonBox.hidden = true;
   });
 
   tabJson.addEventListener("click", () => {
     tabCard.setAttribute("aria-pressed", "false");
     tabJson.setAttribute("aria-pressed", "true");
     viewCard.hidden = true;
-    viewJson.hidden = false;
+    jsonBox.hidden = false;
   });
 
   input.placeholder = T.placeholder;
