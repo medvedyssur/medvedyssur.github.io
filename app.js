@@ -40,8 +40,8 @@ for (const link of languageLinks) link.addEventListener('click', () => {
   try { localStorage.setItem('medvedys-language', link.lang); } catch {}
 });
 const projects = $('#projects');
-if (projects) {
-  const strip = $('.filters');
+const strip = projects && $('.filters');
+if (projects && strip) {
   const arrows = all('[data-scroll]');
   function updateArrows() {
     arrows[0].disabled = strip.scrollLeft <= 1;
