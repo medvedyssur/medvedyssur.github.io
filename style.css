@@ -107,14 +107,14 @@ body{container-type:inline-size}
 .bot-cover{min-height:0;grid-template-rows:minmax(0,1fr)}
 .bot-cover .bot-desktop,.bot-cover .bot-phone{max-height:100%}
 .bot-desktop img{object-fit:contain;max-height:100%}
-.related[data-group="automation"]{display:block}
-.related[data-group="automation"]>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:24px}
-.related[data-group="automation"] a{display:block;border:0;padding:0}
-.related[data-group="automation"] img,.technical-figure img{display:block;width:100%;height:auto;border-radius:4px}
-.related[data-group="automation"] small{display:block;margin:14px 0 4px}
-.related[data-group="automation"] a span{font-size:clamp(22px,2.4vw,38px);line-height:1.15;letter-spacing:-.04em}
+.related:is([data-group="automation"],[data-group="python"],[data-group="llm"]){display:block}
+.related:is([data-group="automation"],[data-group="python"],[data-group="llm"])>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:24px}
+.related:is([data-group="automation"],[data-group="python"],[data-group="llm"]) a{display:block;border:0;padding:0}
+.related:is([data-group="automation"],[data-group="python"],[data-group="llm"]) img,.technical-figure img{display:block;width:100%;height:auto;border-radius:4px}
+.related:is([data-group="automation"],[data-group="python"],[data-group="llm"]) small{display:block;margin:14px 0 4px}
+.related:is([data-group="automation"],[data-group="python"],[data-group="llm"]) a span{font-size:clamp(22px,2.4vw,38px);line-height:1.15;letter-spacing:-.04em}
 .technical-figure{margin:0 0 24px}.technical-figure figcaption{color:var(--muted);font-size:13px;margin-top:8px}
-@media(max-width:720px){.related[data-group="automation"]>div{grid-template-columns:1fr}}
+@media(max-width:720px){.related:is([data-group="automation"],[data-group="python"],[data-group="llm"])>div{grid-template-columns:1fr}}
 
 .related[data-group="print"]{display:block}
 .related[data-group="print"]>div{margin-top:24px}

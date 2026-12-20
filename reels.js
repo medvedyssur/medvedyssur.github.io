@@ -180,7 +180,7 @@
     }
     icon('play');jobs.set(host,job);watch.observe(host);
   }
-  document.querySelectorAll('[data-group="automation"] a img').forEach(img=>{
+  document.querySelectorAll('[data-group="python"] a img, [data-group="llm"] a img').forEach(img=>{
     const type=img.src.includes('scout-cover')?'scout':img.src.includes('build-cover')?'build':img.src.includes('calls-cover')?'calls':null;
     if(type)reel(img,type);
   });

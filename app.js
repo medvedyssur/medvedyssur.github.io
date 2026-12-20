@@ -55,7 +55,7 @@ if (projects && strip) {
   new ResizeObserver(updateArrows).observe(strip);
   const plurals = new Intl.PluralRules(en ? 'en' : 'ru');
   function applyFilter() {
-    const requested = new URL(location.href).searchParams.get('filter') || 'automation';
+    const requested = new URL(location.href).searchParams.get('filter') || 'all';
     const buttons = all('[data-filter]');
     const active = buttons.some(b => b.dataset.filter === requested) ? requested : 'all';
     projects.dataset.active = active;
@@ -76,7 +76,7 @@ if (projects && strip) {
   }
   for (const button of all('[data-filter]')) button.onclick = () => {
     const url = new URL(location.href);
-    if (button.dataset.filter === 'automation') url.searchParams.delete('filter');
+    if (button.dataset.filter === 'all') url.searchParams.delete('filter');
     else url.searchParams.set('filter', button.dataset.filter);
     url.hash = 'projects';
     history.pushState(null, '', url);
@@ -171,7 +171,7 @@ const caseBack = document.querySelector('.case .back');
 if (caseBack && document.referrer) {
   try {
     const previous = new URL(document.referrer);
-    const allowed = ['all','automation','web','thumbs','ads','products','print'];
+    const allowed = ['all','python','llm'];
     const filter = previous.searchParams.get('filter');
     if (previous.origin === location.origin && allowed.includes(filter)) {
       caseBack.href = '/' + document.documentElement.lang + '/?filter=' + filter + '#projects';
